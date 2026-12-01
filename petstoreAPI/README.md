@@ -49,3 +49,14 @@ Also be sure to review the CMakeLists.txt file. Edits are likely required.*
 
 apiteam@swagger.io
 
+## Tkinter GUI
+
+Run the Python GUI with `python3 petstoreGUI.py` from this directory. It connects
+to `http://localhost:8080/v2` by default; change the API base URL in the window
+to use another Petstore-compatible server.
+
+The GUI sends pet requests to the REST API and refreshes the list afterward.
+The current Spring backend returns hardcoded pet-list data and has stubbed
+update/delete handlers, so those operations may receive a successful HTTP
+response without changing persisted data.
+

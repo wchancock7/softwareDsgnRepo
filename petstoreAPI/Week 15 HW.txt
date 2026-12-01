@@ -1,0 +1,35 @@
+﻿See task_manager.py for an example program using tkinter.
+Implement an interface for 
+    • Listing pets – id, name, category, status (use grid)
+    • Button for deleting the selected pet
+    • Fields for entering new or changed pet information
+    • Button for adding a pet using the info in the above fields
+    • Button for updating a pet with updated information
+Since you can’t use grid() and pack() in the same parent, you will have to create separate frames – one for the grid an one for the rest
+UI only – no connection to the backend
+Concepts
+Concept	Example
+Window creation	tk.Tk()
+UI components	Label, Entry, Button, Listbox
+Event handling	command=add_task
+Callback functions	add_task() and delete_task()
+Data management	Adding and removing list entries
+Event loop	window.mainloop()
+
+In Tkinter, .pack() is a geometry manager. It tells Tkinter where to place a UI component (widget) inside its parent window.
+The .pack() function accepts several useful parameters:
+Parameter	Purpose
+side	Which side to place the widget
+fill	Whether the widget expands horizontally or vertically
+expand	Whether extra available space is allocated to the widget
+padx	Horizontal padding
+pady	Vertical padding
+anchor	Alignment within the allocated space
+
+Other geometry managers
+Tkinter actually provides three ways to arrange widgets:
+Function	Description
+pack()	Automatically stacks and arranges widgets
+grid()	Arranges widgets in rows and columns
+place()	Positions widgets using specific coordinates
+One important rule: Don't mix pack() and grid() for widgets that share the same parent container. You can use them in different frames, however.
