@@ -6,6 +6,7 @@ com/example/implementation/PetRepository.class
 com/example/api/PetApiDelegate.class
 org/openapitools/RFC3339DateFormat.class
 com/example/api/UserApiController.class
+com/example/implementation/CategoryRepository.class
 com/example/api/StoreApiController$1.class
 com/example/api/UserApiController$1.class
 org/openapitools/configuration/SpringDocConfiguration.class
@@ -23,6 +24,7 @@ com/example/api/StoreApi$1.class
 com/example/api/PetApiController.class
 org/openapitools/OpenApiGeneratorApplication.class
 com/example/model/User.class
+com/example/implementation/CategoryEntity.class
 com/example/api/PetApi.class
 com/example/api/PetApiController$1.class
 com/example/model/Category.class

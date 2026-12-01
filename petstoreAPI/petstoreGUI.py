@@ -19,7 +19,7 @@ class PetStoreApp:
     def __init__(self, window: tk.Tk) -> None:
         self.window = window
         self.window.title("Pet Store API Client")
-        self.window.geometry("900x600")
+        self.window.geometry("900x650")
         self.window.minsize(720, 480)
 
         self.entries: dict[str, ttk.Entry] = {}
@@ -108,7 +108,7 @@ class PetStoreApp:
         fields_frame = ttk.Frame(editor_frame)
         fields_frame.pack(fill="x")
         for field, label in (
-            ("id", "ID"),
+            ("id", "ID (auto on add)"),
             ("name", "Name"),
             ("category", "Category"),
         ):
@@ -151,40 +151,46 @@ class PetStoreApp:
             buttons_frame, text="Clear Fields", command=self.clear_fields
         ).pack(side="right")
 
-    def _read_form(self) -> tuple[str, str, str, str] | None:
+    def _read_form(
+        self, *, require_id: bool = True
+    ) -> tuple[str, str, str, str] | None:
         raw_id = self.entries["id"].get().strip()
-        try:
-            pet_id = str(int(raw_id))
-        except ValueError:
-            messagebox.showwarning("Invalid ID", "Enter a whole-number pet ID.")
-            self.entries["id"].focus_set()
-            return None
+        if not raw_id and not require_id:
+            pet_id = ""
+        else:
+            try:
+                pet_id = str(int(raw_id))
+            except ValueError:
+                messagebox.showwarning(
+                    "Invalid ID", "Enter a whole-number pet ID."
+                )
+                self.entries["id"].focus_set()
+                return None
 
         name = self.entries["name"].get().strip()
         category = self.entries["category"].get().strip()
         status = self.status_var.get()
-        if not name or not category:
+        if not name:
             messagebox.showwarning(
-                "Missing information", "Enter a name and category for the pet."
+                "Missing information", "Enter a name for the pet."
             )
             return None
 
         return pet_id, name, category, status
 
     def add_pet(self) -> None:
-        pet = self._read_form()
+        pet = self._read_form(require_id=False)
         if pet is None:
             return
 
-        pet_id, name, category, status = pet
+        _pet_id, name, category, status = pet
         base_url = self._get_api_base_url()
         if base_url is None:
             return
 
         payload = {
-            "id": int(pet_id),
             "name": name,
-            "category": {"name": category},
+            "category": {"name": category} if category else None,
             "photoUrls": [],
             "status": status,
         }
@@ -215,7 +221,7 @@ class PetStoreApp:
         payload = {
             "id": int(pet_id),
             "name": name,
-            "category": {"name": category},
+            "category": {"name": category} if category else None,
             "photoUrls": [],
             "status": status,
         }

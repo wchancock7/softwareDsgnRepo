@@ -8,6 +8,8 @@
 /home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/api/UserApi.java
 /home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/api/UserApiController.java
 /home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/api/UserApiDelegate.java
+/home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/implementation/CategoryEntity.java
+/home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/implementation/CategoryRepository.java
 /home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/implementation/PetApiDelegateImpl.java
 /home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/implementation/PetEntity.java
 /home/ozziet7/Git Clones/softwareDsgnRepo/product-api/src/main/java/com/example/implementation/PetRepository.java

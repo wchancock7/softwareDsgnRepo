@@ -1,13 +1,13 @@
 package com.example.implementation;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "pets")
@@ -17,11 +17,9 @@ public class PetEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    /* 
     @ManyToOne
     @JoinColumn(name = "category_id")
-    private Category category;
-    */
+    private CategoryEntity category;
 
     @Column(length = 100, nullable = false)
     private String name;
@@ -31,6 +29,14 @@ public class PetEntity {
 
     public Integer getId() {
         return id;
+    }
+
+    public CategoryEntity getCategory() {
+        return category;
+    }
+
+    public void setCategory(CategoryEntity category) {
+        this.category = category;
     }
 
     public void setName(String name) {
